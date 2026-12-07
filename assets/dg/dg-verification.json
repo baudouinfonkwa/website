@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "uniform_flow": [
+    {
+      "p": 0,
+      "iterations": 30,
+      "max_state_change": 1.734723475976807e-16
+    },
+    {
+      "p": 1,
+      "iterations": 30,
+      "max_state_change": 8.326672684688674e-15
+    },
+    {
+      "p": 2,
+      "iterations": 30,
+      "max_state_change": 1.643130076445232e-14
+    },
+    {
+      "p": 3,
+      "iterations": 30,
+      "max_state_change": 9.57012247226885e-14
+    }
+  ]
+}

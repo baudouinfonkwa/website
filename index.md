@@ -30,7 +30,7 @@ description: "Baudouin Fonkwa — computational fluid dynamics, multiphase flow,
 
 <section id="projects" class="section">
   <h2>Selected work</h2>
-  <p class="muted">Two simulation projects and an interactive bubble-dynamics solver.</p>
+  <p class="muted">Simulation results, numerical-methods projects, and an interactive bubble-dynamics solver.</p>
 
   <div class="grid simulation-projects">
     <article class="card">
@@ -54,6 +54,24 @@ description: "Baudouin Fonkwa — computational fluid dynamics, multiphase flow,
       <p>Shock-driven bubble collapse in water near viscoplastic iron: pressure, numerical schlieren, shear stress, and wall deformation. Also includes a rotating-solid example. Solver source remains private.</p>
       <p><strong>Focus:</strong> compressible flow, hyperelasticity, viscoplasticity</p>
       <a href="{{ '/pages/project-sixeq-hypere' | relative_url }}">Fluid–solid simulation gallery →</a>
+    </article>
+  </div>
+  <div class="grid simulation-projects" style="margin-top:1.5rem">
+    <article class="card">
+      <p class="eyebrow">Independent project · Moving-mesh numerics</p>
+      <h3>Verified ALE-DG for compressible flow</h3>
+      <img class="project-preview" src="{{ '/assets/dg/ale-wave.png' | relative_url }}" alt="Density wave and deforming grid from the new ALE-DG solver" loading="lazy" style="width:100%;height:auto">
+      <p>A C++ moving-mesh solver with an animated exact-solution comparison, geometric-conservation checks, and second-order convergence.</p>
+      <p><strong>Stack:</strong> C++17, Python · reproducible verification</p>
+      <a href="{{ '/pages/project-ale-dg' | relative_url }}">Explore the solver and verification</a>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Team coursework · Rebuilt and tested</p>
+      <h3>Euler DG on curved airfoil meshes</h3>
+      <img class="project-preview" src="{{ '/assets/dg/dg-airfoil-1.png' | relative_url }}" alt="Mach-number field around a three-element airfoil" loading="lazy" style="width:100%;height:auto">
+      <p>Rebuilt C++ coursework with fresh simulation output and uniform-flow regression tests at polynomial degrees 0–3.</p>
+      <p><strong>Stack:</strong> C++, Eigen · triangular DG</p>
+      <a href="{{ '/pages/project-dg-coursework' | relative_url }}">See the coursework rebuild</a>
     </article>
   </div>
   <article class="card featured-project">
