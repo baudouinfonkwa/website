@@ -30,15 +30,34 @@ The clip contains **68 saved states spanning 0–2.799 µs**, with an initial bu
 
 The pressure waves and collapse-induced loading produce a localized indentation superimposed on the overall wall motion.
 
-  <h2 id="plate-plate-impact">Plate–plate impact</h2>
-  <p>An aluminium plate strikes a titanium plate from left to right. The animation follows the evolving material geometry and pressure waves as the plates deform.</p>
-  <figure class="simulation-figure">
-    <video controlslist="nodownload" class="simulation-video impact-video" width="1000" height="1400" controls autoplay muted loop playsinline preload="metadata" aria-label="Aluminium plate striking a titanium plate from left to right: material geometry and pressure in the solids, from zero to 80.04 microseconds" poster="{{ '/assets/simulations/plate-plate-impact-2026-11-30-poster.jpg' | relative_url }}">
-      <source src="{{ '/assets/simulations/plate-plate-impact-2026-11-30.mp4' | relative_url }}" type="video/mp4">
-      Your browser does not support embedded video.
-    </video>
-    <figcaption>Aluminium–titanium impact, 0–80.04 µs, using 228 saved states. Left: material geometry. Right: mixture pressure in the solids, in GPa on a logarithmic scale. Solid outlines show current boundaries; dashed outlines show initial boundaries. </figcaption>
-  </figure>
+<h2 id="plate-plate-impact">Plate–plate impact: plastic-relaxation times and deformation</h2>
+
+<p class="simulation-takeaway"><strong>What this shows:</strong> An aluminium plate strikes a titanium target at <strong>1,000 m/s</strong>. Four configurations explore how the characteristic plastic-relaxation time in each material relates to plate bowing, target deformation, and evolving contact geometry.</p>
+
+<figure class="simulation-figure">
+  <video controlslist="nodownload" class="simulation-video" width="1440" height="1800" controls autoplay muted loop playsinline preload="metadata" aria-label="Four-panel aluminium–titanium plate impact comparison: plastic-relaxation times of 5 picoseconds and 0.5 microseconds for each material; shared physical-time clock from zero to 95.80 microseconds" poster="{{ '/assets/simulations/plate-plastic-relaxation-comparison-2026-12-16-poster.jpg' | relative_url }}">
+    <source src="{{ '/assets/simulations/plate-plastic-relaxation-comparison-2026-12-16.mp4' | relative_url }}" type="video/mp4">
+    Your browser does not support embedded video.
+  </video>
+  <figcaption>Four-panel comparison, with aluminium in blue and titanium in orange. Each panel shows material geometry (left) and mixture pressure in the solids (right, GPa), using the same logarithmic pressure scale. The shared clock spans <strong>0–95.80 µs</strong>. Each panel displays its nearest saved state and actual timestamp; the maximum offset from the shared clock is <strong>0.99 µs</strong>. Deformation is not interpolated between saved states. Nonpositive pressures and gas-dominated cells are masked in the pressure view.</figcaption>
+</figure>
+
+<h3>What the relaxation time controls</h3>
+
+<p>The elastic stiffness and yield strength remain fixed for each material. Changing the characteristic plastic-relaxation time, <strong>τ<sub>0</sub></strong>, changes how quickly excess deviatoric stress is relieved by plastic flow. At a given overstress, a shorter τ<sub>0</sub> permits faster plastic accommodation of imposed deformation. A longer τ<sub>0</sub> allows deviatoric stresses to persist longer, providing greater transient resistance to distortion.</p>
+
+<p>The relevant competition is with the local loading and unloading times. The actual plastic-relaxation rate also depends on the stress state, so τ<sub>0</sub> is not a universal constant decay time.</p>
+
+<h3>Reading the four panels</h3>
+
+<ul>
+  <li><strong>Top left — Aluminium: 5 ps; titanium: 5 ps.</strong> Both materials can accommodate deformation rapidly through plastic flow. Both plates undergo substantial shape changes: the aluminium bows away from the target, while the titanium bends and develops a locally bulged profile.</li>
+  <li><strong>Top right — Aluminium: 0.5 µs; titanium: 0.5 µs.</strong> Slower stress relaxation increases transient resistance to plastic distortion in both plates. This helps the aluminium retain a straighter profile, although the impact still bends the target. The two plates retain closer contact over much of the impact region.</li>
+  <li><strong>Bottom left — Aluminium: 5 ps; titanium: 0.5 µs.</strong> The impactor relaxes more rapidly while the target retains greater transient resistance to distortion. This favors plastic accommodation in the aluminium, consistent with its pronounced bowing. Differential motion and unloading allow a gap to develop between the plates, while the titanium retains a comparatively straight overall profile.</li>
+  <li><strong>Bottom right — Aluminium: 0.5 µs; titanium: 5 ps.</strong> The aluminium retains a more coherent plate-like shape while loading a target that can relax more rapidly. This favors local deformation in the titanium, consistent with its more pronounced bulge compared with the panel directly above.</li>
+</ul>
+
+<p>Relaxation sets the material response to the loading; wave reflections, geometry, and contact evolution also determine the resulting bending and separation. These are exploratory <strong>2D Eulerian calculations with full 3D constitutive tensors</strong>. The relaxation times are chosen to explore model sensitivity; quantifying the deformation trends is a next step.</p>
 
   <h2 id="ball-plate-impact">Ball–plate impact</h2>
   <p>A circular iron projectile strikes an aluminium plate. The animation follows projectile flattening, localized plate deformation, and the evolving pressure field.</p>
